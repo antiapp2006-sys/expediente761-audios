@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caso: As Xubias de Abaixo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Patrick+Hand&family=Special+Elite&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Fredoka', sans-serif;
+      background-color: #c89f6d;
+      background-image:
+        radial-gradient(rgba(92, 61, 30, 0.22) 1.5px, transparent 1.5px),
+        radial-gradient(rgba(255, 244, 224, 0.2) 1px, transparent 1px);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+      color: #2c241e;
+      padding: 20px 14px 40px;
+      line-height: 1.55;
+    }
+
+    .carpeta {
+      max-width: 760px;
+      margin: 0 auto;
+      background: #fdf8ec;
+      border: 4px solid #3d2f24;
+      border-radius: 18px;
+      box-shadow: 0 12px 0 rgba(61, 47, 36, 0.35), 0 20px 40px rgba(0, 0, 0, 0.25);
+      padding: 28px 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .carpeta::before {
+      content: "";
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 140px;
+      height: 28px;
+      background: rgba(255, 232, 133, 0.85);
+      border: 1px dashed rgba(133, 100, 4, 0.35);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.12);
+    }
+
+    .cabecera {
+      text-align: center;
+      border-bottom: 3px dashed #b9a489;
+      padding-bottom: 20px;
+      margin-bottom: 22px;
+    }
+
+    .sello {
+      display: inline-block;
+      font-family: 'Special Elite', cursive;
+      background: #ffecec;
+      color: #c92a2a;
+      border: 3px solid #c92a2a;
+      padding: 5px 14px;
+      font-size: 0.9rem;
+      font-weight: bold;
+      letter-spacing: 2px;
+      transform: rotate(-4deg);
+      margin-bottom: 12px;
+      border-radius: 6px;
+    }
+
+    .codigo-caso {
+      font-family: 'Special Elite', cursive;
+      font-size: 0.85rem;
+      color: #705840;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      color: #1f1914;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .subtitulo {
+      font-family: 'Patrick Hand', cursive;
+      font-size: 1.15rem;
+      color: #5d4a37;
+    }
+
+    .postit-mision {
+      background: #fff3a3;
+      border: 2px solid #d4bc38;
+      border-radius: 6px 18px 6px 18px;
+      padding: 16px 18px;
+      margin-bottom: 24px;
+      box-shadow: 4px 5px 0 rgba(0, 0, 0, 0.08);
+      transform: rotate(-0.6deg);
+    }
+
+    .postit-mision h2 {
+      font-size: 1.15rem;
+      color: #5e4b00;
+      margin-bottom: 6px;
+    }
+
+    .postit-mision p {
+      font-family: 'Patrick Hand', cursive;
+      font-size: 1.12rem;
+      color: #3a3008;
+    }
+
+    .ficha-prueba {
+      background: #ffffff;
+      border: 3px solid #3d2f24;
+      border-radius: 14px;
+      padding: 20px 18px;
+      margin-bottom: 24px;
+      position: relative;
+      box-shadow: 5px 6px 0 #d9cbb6;
+    }
+
+    .chincheta {
+      position: absolute;
+      top: -12px;
+      right: 22px;
+      font-size: 1.5rem;
+      transform: rotate(18deg);
+    }
+
+    .ficha-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .etiqueta-prueba {
+      background: #1d3557;
+      color: #fff;
+      font-family: 'Special Elite', cursive;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+    }
+
+    .etiqueta-prueba.rojo {
+      background: #9e2a2b;
+    }
+
+    .fecha-prueba {
+      font-size: 0.82rem;
+      color: #7c6853;
+      font-weight: 500;
+    }
+
+    .ficha-prueba h3 {
+      font-size: 1.25rem;
+      color: #1f1914;
+      margin-bottom: 12px;
+    }
+
+    .caja-audio {
+      background: #f0f4f8;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 14px;
+    }
+
+    audio {
+      width: 100%;
+      height: 40px;
+      outline: none;
+    }
+
+    .btn-accion {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #e76f51;
+      color: #ffffff;
+      border: 2px solid #3d2f24;
+      border-radius: 10px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #3d2f24;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.2s;
+    }
+
+    .btn-accion:hover {
+      background: #d65c3e;
+    }
+
+    .btn-accion:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #3d2f24;
+    }
+
+    .btn-accion.secundario {
+      background: #2a9d8f;
+    }
+
+    .btn-accion.secundario:hover {
+      background: #218276;
+    }
+
+    .transcripcion {
+      margin-top: 14px;
+      padding: 14px 16px;
+      background: #faf3e0;
+      border: 2px dashed #a99275;
+      border-radius: 10px;
+      font-size: 0.95rem;
+    }
+
+    .transcripcion p {
+      margin-bottom: 10px;
+    }
+
+    .transcripcion p:last-child {
+      margin-bottom: 0;
+    }
+
+    .nota-transcripcion {
+      font-family: 'Special Elite', cursive;
+      font-size: 0.78rem;
+      color: #c92a2a;
+      margin-bottom: 8px;
+    }
+
+    .oculto {
+      display: none;
+    }
+
+    .bloque-extra {
+      background: #eaf4f4;
+      border: 3px solid #2a6f68;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .bloque-extra h2 {
+      font-size: 1.2rem;
+      color: #1b4944;
+      margin-bottom: 10px;
+    }
+
+    .lista-pistas {
+      list-style: none;
+    }
+
+    .lista-pistas li {
+      margin-bottom: 10px;
+      font-family: 'Patrick Hand', cursive;
+      font-size: 1.12rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .lista-pistas input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      accent-color: #2a9d8f;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .glosario-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .tarjeta-palabra {
+      background: #fff;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+    }
+
+    .tarjeta-palabra strong {
+      color: #1d3557;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .pie {
+      text-align: center;
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 3px dashed #b9a489;
+      font-family: 'Special Elite', cursive;
+      font-size: 0.8rem;
+      color: #705840;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="carpeta">
+    <header class="cabecera">
+      <div class="sello">🔍 CASO ABIERTO • TOP SECRET</div>
+      <p class="codigo-caso">EXPEDIENTE N.º: EXP-761-XUB</p>
+      <h1>🕵️‍♀️ El Misterio de As Xubias de Abaixo</h1>
+      <p class="subtitulo">Archivo sonoro de detectives • Ciencias Sociales (5º de Primaria)</p>
+    </header>
+
+    <section class="postit-mision">
+      <h2>🎯 ¡Vuestra misión, equipo investigador!</h2>
+      <p>Escuchad atentamente las voces de las personas que conocen As Xubias. Cada testimonio contiene pistas sobre los cambios del barrio, sus problemas y las necesidades de sus habitantes. Tomad nota de la información importante y consultad las transcripciones cuando lo necesitéis. ¡No olvidéis que cada testimonio representa una mirada particular!</p>
+    </section>
+
+    <main>
+      <!-- PRUEBA 01 -->
+      <article class="ficha-prueba">
+        <div class="chincheta">📌</div>
+        <div class="ficha-header">
+          <span class="etiqueta-prueba">🎙️ PISTA DE AUDIO #01</span>
+          <span class="fecha-prueba">Vecino 1 • 02/11/2026</span>
+        </div>
+        <h3>¿Quién compró las casas y qué piden los mayores?</h3>
+
+        <div class="caja-audio">
+          <audio controls preload="metadata">
+            <source src="https://raw.githubusercontent.com/antiapp2006-sys/expediente761-audios/c11ab2924b3fb4f6fa3f2387189aa88f373ddbd4/AUDIO-2026-11-02-13-30-15_20261227_183714.m4a" type="audio/mp4">
+            Tu navegador no soporta la reproducción de audio.
+          </audio>
+        </div>
+
+        <button class="btn-accion" onclick="toggleBloque('trans1', this, '📄 Leer transcripción del testigo', '✖ Esconder transcripción')">
+          📄 Leer transcripción del testigo
+        </button>
+
+        <div id="trans1" class="transcripcion oculto">
+          <p class="nota-transcripcion">[INFORME ESCRITO — PISTA #01]</p>
+          <p><strong>Nosotras:</strong> ¿Y considera que sería oportuno invertir dinero en la reconstrucción del barrio o es partidario de dejarlo como está y mantener esa esencia?</p>
+          <p><strong>Señor 1:</strong> Hay un proyecto que creo que va a salir este mes. Estamos esperando que lo presenten porque la mitad de las casas las compró un grupo inversor, entonces estamos esperando a ver lo que pasa. Aquí estamos un poco a ver lo que quieren hacer, porque no se sabe. Lo que sí, os puedo decir una cosa: la gente que vive aquí no vendió nada, lo que pasa es que las casas que veis así medio deterioradas son de las que compró esta gente.</p>
+          <p>Si estáis un poco atentas en prensa, lo va a presentar el ayuntamiento de A Coruña en breve, que ya lo tenía que haber presentado. Cuando salga eso, esto se va a llenar de periodistas, igual que la vez que lo presentaron hace poco más de un año. Dicen que se van a rehabilitar las casas pero tampoco lo sabemos. Los vecinos están un poco cabreados digamos porque no sabemos lo que van a hacer. Las casas no nos las van a quitar, eso lo tengo claro, pero bueno pueden hacernos cualquier cosa por ahí. Lo bonito sería que quedara el barrio como está.</p>
+          <p><strong>Nosotras:</strong> Mantener la esencia, digamos.</p>
+          <p><strong>Señor 1:</strong> Es como un pueblo dentro de la ciudad. Es un barrio como cualquier otro, como puede ser Los Castros, La Gaiteira o cualquier otro. Es un barrio que está dentro de la ciudad pero que queda un poquito apartado. Yo lo que le pedí al ayuntamiento fue que dieran ayudas para arreglar las casas porque hay mucha gente mayor que vive con una pensión y no les da para arreglarlas, entonces habrá que ayudar, no solo ayudar a los que tienen dinero, porque aquí las ayudas se dan en la Ciudad Vieja, donde la gente más o menos dispone de dinero. Habrá que darle a la gente humilde.</p>
+          <p><strong>Nosotras:</strong> Bueno pues muchas gracias. Necesitábamos saber la opinión de alguien de aquí del barrio que nos pudiera contar las cosas con más detalle y nos ha servido de gran ayuda.</p>
+        </div>
+      </article>
+
+      <!-- PRUEBA 02 -->
+      <article class="ficha-prueba">
+        <div class="chincheta">📌</div>
+        <div class="ficha-header">
+          <span class="etiqueta-prueba rojo">🎙️ PISTA DE AUDIO #02</span>
+          <span class="fecha-prueba">Vecino 2 • 02/11/2026</span>
+        </div>
+        <h3>Obras, seguridad, autobuses y el misterio del aparcamiento</h3>
+
+        <div class="caja-audio">
+          <audio controls preload="metadata">
+            <source src="https://raw.githubusercontent.com/antiapp2006-sys/expediente761-audios/6e86fc5ac271d70e2f302f32a9f7c221aac866b3/AUDIO-2026-11-02-13-30-23.m4a" type="audio/mp4">
+            Tu navegador no soporta la reproducción de audio.
+          </audio>
+        </div>
+
+        <button class="btn-accion" onclick="toggleBloque('trans2', this, '📄 Leer transcripción del testigo', '✖ Esconder transcripción')">
+          📄 Leer transcripción del testigo
+        </button>
+
+        <div id="trans2" class="transcripcion oculto">
+          <p class="nota-transcripcion">[INFORME ESCRITO — PISTA #02]</p>
+          <p><strong>Nosotras:</strong> Hola buena, una cosa, ¿eres del barrio de Las Xubias?</p>
+          <p><strong>Señor 2:</strong> Hola. Sí.</p>
+          <p><strong>Nosotras:</strong> ¿Podemos hacerte unas preguntas breves para un trabajo?</p>
+          <p><strong>Señor 2:</strong> Sí, claro.</p>
+          <p><strong>Nosotras:</strong> ¿Cuáles son las principales quejas de los servicios públicos (accesibilidad, transporte...)?</p>
+          <p><strong>Señor 2:</strong> ¿Quejas de los vecinos? Tampoco llevo mucho tiempo, no lo sé. Quizá un poco el tema de las obras y la seguridad. Lo que veis en los periódicos por ahí. Por ejemplo, en un período de menos de un año se quemaron dos coches y nos fastidiaron las lunas a seis u ocho vecinos. También la casa de ahí detrás estuvo ocupada, ya veis que está vallada por tema de peligrosidad.</p>
+          <p>En cuanto al tema de basuras y limpiezas, ya veis que el parque está más o menos segado.</p>
+          <p><strong>Nosotras:</strong> ¿Y el barrio está bien comunicado a nivel transporte con el resto de la ciudad?</p>
+          <p><strong>Señor 2:</strong> Bueno ahora no tanto, por el tema del scalextric, de la obra esta. Abrieron hace un mes este paso. Antes había que dar toda la vuelta para ir hasta Las Xubias, sobre todo para los vecinos de abajo. Si preguntáis por ahí, seguro que los vecinos de abajo tienen más quejas porque ellos tuvieron que dar toda la vuelta.</p>
+          <p><strong>Nosotras:</strong> Intentamos preguntar pero no había mucha gente.</p>
+          <p><strong>Señor 2:</strong> Por ejemplo, también el tema del parking aquí no lo arreglaron. Sabéis que compró esto un fondo de inversión, así que cuando sea les interesará. Si bajáis allí y veis el parking que hay allí: hay estudiantes, gente que trabaja en el hospital... Y hay unos socavones de la leche. Está un poco dejado pero como tienen la disculpa de las obras...</p>
+          <p>Respecto al acceso, no sé si conocéis por aquí pero está ahí la parada. Yo salgo y tengo aquí la línea 2A y ahí abajo en el tanatorio veis que está la línea 17 y la 12.</p>
+          <p><strong>Nosotras:</strong> Bueno, entonces problema de comunicación no hay, es más bien de seguridad.</p>
+          <p><strong>Señor 2:</strong> Sí, la verdad que llevamos una temporada... Vinimos de Castrillón para aquí y bueno... Aquí habría algo de tráfico y el que venía las liaba...</p>
+          <p><strong>Nosotras:</strong> Ya... Bueno, muchas gracias por atendernos.</p>
+        </div>
+      </article>
+
+      <!-- CHECKLIST DE INVESTIGACIÓN -->
+      <section class="bloque-extra">
+        <h2>📝 Cuaderno de campo: preguntas del caso</h2>
+        <ul class="lista-pistas">
+          <li><input type="checkbox"> <span>1. ¿Por qué algunas casas de As Xubias están deterioradas y quién las ha comprado?</span></li>
+          <li><input type="checkbox"> <span>2. ¿Qué ayuda reclama el Vecino 1 para las personas mayores que no pueden arreglar sus casas?</span></li>
+          <li><input type="checkbox"> <span>3. ¿Por qué algunos vecinos están preocupados por el futuro del barrio?</span></li>
+          <li><input type="checkbox"> <span>4. ¿Qué dos problemas relacionados con la seguridad menciona el Vecino 2?</span></li>
+          <li><input type="checkbox"> <span>5. ¿Cómo han afectado las obras del «scalextric» a los desplazamientos de los vecinos?</span></li>
+        </ul>
+      </section>
+
+      <!-- GLOSARIO SECRETO -->
+      <div style="text-align: center; margin-bottom: 10px;">
+        <button class="btn-accion secundario" onclick="toggleBloque('glosario', this, '📚 Abrir diccionario secreto de detectives', '✖ Cerrar diccionario secreto')">
+          📚 Abrir diccionario secreto de detectives
+        </button>
+      </div>
+
+      <section id="glosario" class="transcripcion oculto" style="background: #eef6ff; border-color: #457b9d;">
+        <p class="nota-transcripcion" style="color: #1d3557;">[DICCIONARIO SECRETO DE DETECTIVES]</p>
+        <div class="glosario-grid">
+          <div class="tarjeta-palabra">
+            <strong>Grupo inversor</strong>
+            Empresa o grupo de personas que utiliza dinero para comprar casas o terrenos con la intención de obtener beneficios.
+          </div>
+          <div class="tarjeta-palabra">
+            <strong>Rehabilitar</strong>
+            Arreglar y mejorar un edificio antiguo para que pueda seguir utilizándose sin tener que derribarlo.
+          </div>
+          <div class="tarjeta-palabra">
+            <strong>Esencia marinera</strong>
+            Características, costumbres y formas de vida relacionadas con el mar que hacen que un barrio conserve su identidad.
+          </div>
+          <div class="tarjeta-palabra">
+            <strong>Pensión</strong>
+            Dinero que recibe una persona cada mes cuando se jubila y deja de trabajar.
+          </div>
+          <div class="tarjeta-palabra">
+            <strong>Servicios públicos</strong>
+            Servicios que utiliza toda la población, como el transporte, la limpieza, los parques o el alumbrado.
+          </div>
+          <div class="tarjeta-palabra">
+            <strong>Accesibilidad</strong>
+            Facilidad para llegar a un lugar y desplazarse por él, también cuando una persona tiene dificultades para caminar.
+          </div>
+          <div class="tarjeta-palabra">
+            <strong>Socavón</strong>
+            Hoyo grande que aparece en el suelo o en una carretera cuando el terreno se hunde o se rompe.
+          </div>
+          <div class="tarjeta-palabra">
+            <strong>Ocupada (una vivienda)</strong>
+            Vivienda que está siendo utilizada por personas que no tienen autorización de su propietario.
+          </div>
+          <div class="tarjeta-palabra">
+            <strong>Deteriorada</strong>
+            Que está estropeada o en mal estado por el paso del tiempo o por falta de mantenimiento.
+          </div>
+          <div class="tarjeta-palabra">
+            <strong>Inversión</strong>
+            Dinero que se utiliza para comprar, construir o mejorar algo esperando conseguir un beneficio.
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="pie">
+      <p>🗂️ CAJA FLUXUS • EXPEDIENTE EXP-761-XUB • FIN DEL ARCHIVO</p>
+    </footer>
+  </div>
+
+  <script>
+    function toggleBloque(id, boton, textoAbrir, textoCerrar) {
+      const bloque = document.getElementById(id);
+      const estaOculto = bloque.classList.contains('oculto');
+      if (estaOculto) {
+        bloque.classList.remove('oculto');
+        boton.textContent = textoCerrar;
+      } else {
+        bloque.classList.add('oculto');
+        boton.textContent = textoAbrir;
+      }
+    }
+  </script>
+</body>
+</html>
+```[cite: 1, 2]
+
+Si quieres añadir una nota rápida sobre qué significa *scalextric* en el contexto urbano (un paso elevado o viaducto de carreteras) para que no se queden pillados en la pregunta 5, dímelo y lo meto en el glosario.
